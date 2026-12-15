@@ -5,8 +5,9 @@
  * - Celular: empilhados.
  * - 768 a 1199 px: os cartões no mesmo formato e no mesmo tamanho, um embaixo do outro, na
  *   horizontal: visual à esquerda, texto à direita. Nenhum maior que o outro, nenhum buraco.
- * - 1200 px ou mais: grade 2 por 2, 6 colunas cada da grade de 12, com a mesma altura.
- * Se um verso precisa de mais espaço, todos crescem juntos. Nada é cortado nem comprimido.
+ * - 1200 px ou mais: três colunas; os cartões com página em pé, ocupando as duas linhas, e os
+ *   que viram deitados e empilhados na terceira coluna. Texto que não cabe rola, sem barra.
+ * Até 1199 px, se um verso precisa de mais espaço, todos crescem juntos. Nada é cortado.
  *
  * Hierarquia única do site: título do cartão 32/40, chamada e "ano, empresa" 16/24 em cor
  * secundária clara, etiqueta 14/20 com peso 500.
@@ -645,12 +646,103 @@ const { projetos, id = "projetos", rotulo = "Projetos", icone = "seta" } = Astro
 		}
 	}
 
-	/* Tela larga: grade 2 por 2 (decisão da Taiane com o quarto case). Linhas com a mesma
-	   altura, para os quatro cartões ficarem iguais. */
+	/* Tela larga (decisão da Taiane com o quarto case): três colunas. Os cartões com página
+	   ocupam as duas linhas, em pé; os que viram ficam empilhados na terceira coluna, deitados,
+	   cada um com metade da altura. */
 	@media (min-width: 1200px) {
 		.projetos {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			grid-auto-rows: 1fr;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-rows: repeat(2, minmax(0, 1fr));
+		}
+
+		.projeto:not([data-virar]) {
+			grid-row: span 2;
+		}
+
+		/* O cartão que vira não decide a altura da linha: quem decide são os cartões em pé. */
+		.projeto[data-virar],
+		.projeto[data-virar] .projeto__giro {
+			grid-template-rows: minmax(0, 1fr);
+		}
+
+		.projeto[data-virar] {
+			contain: size;
+		}
+
+		/* Se o texto não couber, ele rola dentro do cartão, sem barra de rolagem aparente. */
+		.projeto[data-virar] .projeto__face {
+			overflow-y: auto;
+			overscroll-behavior: contain;
+			scrollbar-width: none;
+		}
+
+		.projeto[data-virar] .projeto__face::-webkit-scrollbar {
+			display: none;
+		}
+
+		/* "Ver resumo" e "Voltar" ficam sempre à vista, na base; o texto rola por baixo. */
+		.projeto[data-virar] .projeto__face {
+			padding-block-end: 0;
+		}
+
+		/* O respiro de baixo passa para o rodapé fixo, para o texto não aparecer embaixo dele. */
+		.projeto[data-virar] .projeto__meta,
+		.projeto[data-virar] .projeto__verso-rodape {
+			position: sticky;
+			inset-block-end: 0;
+			padding-block-end: var(--projeto-espaco);
+		}
+
+		.projeto[data-virar] .projeto__virar {
+			white-space: nowrap;
+		}
+
+		.projeto[data-virar] .projeto__meta {
+			background: var(--color-fundo);
+		}
+
+		.projeto[data-virar] .projeto__verso-rodape {
+			background: var(--projeto-verso-fundo);
+		}
+
+		/* Deitado: símbolo à esquerda, na largura dele; texto à direita, no resto. */
+		.projeto[data-virar] .projeto__frente {
+			display: grid;
+			grid-template-columns: auto minmax(0, 1fr);
+			grid-template-rows: auto 1fr auto;
+			column-gap: var(--grade-espaco);
+		}
+
+		.projeto[data-virar] .projeto__visual {
+			grid-column: 1;
+			grid-row: 1 / -1;
+			min-block-size: 0;
+		}
+
+		.projeto[data-virar] .projeto__simbolo .simbolo__camada :global(svg) {
+			block-size: var(--projeto-simbolo);
+		}
+
+		.projeto[data-virar] .projeto__texto,
+		.projeto[data-virar] .projeto__meta {
+			grid-column: 2;
+		}
+
+		.projeto[data-virar] .projeto__meta {
+			grid-row: 3;
+		}
+	}
+
+	/* Entre 1200 e 1399 px o cartão deitado é estreito: o símbolo (só enfeite) sai, e o texto
+	   e a base ocupam a largura toda. */
+	@media (min-width: 1200px) and (max-width: 1399px) {
+		.projeto[data-virar] .projeto__visual {
+			display: none;
+		}
+
+		.projeto[data-virar] .projeto__texto,
+		.projeto[data-virar] .projeto__meta {
+			grid-column: 1 / -1;
 		}
 	}
 </style>

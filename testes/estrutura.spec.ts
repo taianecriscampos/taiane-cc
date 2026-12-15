@@ -228,7 +228,7 @@ test("o cartão vira com clique, mostra o verso e desvira com Voltar", async ({ 
 	await expect(botao).toBeFocused();
 });
 
-for (const largura of [375, 1024, 1440]) {
+for (const largura of [375, 1024, 1200, 1440]) {
 	test(`em ${largura} px, os cartões de Projetos não deixam buraco, não têm ilustração e marcam os confidenciais`, async ({
 		page,
 	}) => {
@@ -261,11 +261,19 @@ for (const largura of [375, 1024, 1440]) {
 		expect(caixas).toHaveLength(4);
 		const [primeiro, ...outros] = caixas;
 		if (largura >= 1200) {
-			// Grade 2 por 2, sem buraco: duas linhas, duas colunas, todos do mesmo tamanho.
-			expect(new Set(caixas.map((c) => c.y)).size).toBe(2);
-			expect(new Set(caixas.map((c) => c.x)).size).toBe(2);
+			// Três colunas, sem buraco: os dois cartões com página em pé, lado a lado, com a
+			// mesma altura; os dois que viram empilhados na terceira coluna, somando essa altura.
+			const [designDivergente, funis, azul, luft] = caixas;
+			expect(funis.y).toBe(designDivergente.y);
+			expect(funis.h).toBe(designDivergente.h);
 			expect(new Set(caixas.map((c) => c.w)).size).toBe(1);
-			expect(new Set(caixas.map((c) => c.h)).size).toBe(1);
+			expect(azul.x).toBeGreaterThan(funis.x);
+			expect(luft.x).toBe(azul.x);
+			expect(azul.y).toBe(designDivergente.y);
+			expect(Math.abs(luft.h - azul.h)).toBeLessThanOrEqual(1);
+			expect(
+				Math.abs(luft.y + luft.h - (designDivergente.y + designDivergente.h)),
+			).toBeLessThanOrEqual(1);
 		} else if (largura >= 768) {
 			// Todos iguais, um embaixo do outro: mesma posição, largura e altura.
 			for (const c of outros) {
@@ -278,6 +286,25 @@ for (const largura of [375, 1024, 1440]) {
 		}
 	});
 }
+
+test("em 1440 px, o verso que não cabe rola dentro do cartão, sem barra, e o Voltar fica à vista", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto("/");
+	await page.getByRole("button", { name: "Ver resumo de Azul GPT" }).click();
+	const verso = page.getByRole("group", { name: "Resumo de Azul GPT" });
+	const medidas = await verso.evaluate((v) => ({
+		sobra: v.scrollHeight - v.clientHeight,
+		barra: getComputedStyle(v).scrollbarWidth,
+	}));
+	expect(medidas.sobra).toBeGreaterThan(0);
+	expect(medidas.barra).toBe("none");
+	await verso.evaluate((v) => v.scrollTo(0, v.scrollHeight));
+	await expect(verso.getByRole("button", { name: "Voltar" })).toBeInViewport();
+	await verso.evaluate((v) => v.scrollTo(0, 0));
+	await expect(verso.getByRole("button", { name: "Voltar" })).toBeInViewport();
+});
 
 test("o cartão vira com o teclado e desvira com Esc", async ({ page }) => {
 	await page.goto("/");

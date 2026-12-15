@@ -362,7 +362,7 @@ Status: aprovado pela Taiane em 26/11/2026 (versão 1.2.0).
 
 ## Case designDivergente
 
-Status: em revisão no PR #21 (ramificação `feat/case-designdivergente`), aguardando a aprovação da Taiane. Com o quarto case, os Projetos da página inicial passaram a grade 2 por 2 a partir de 1200px (decisão da Taiane); cross-spawn atualizado para passar na auditoria.
+Status: em revisão no PR #21 (ramificação `feat/case-designdivergente`), aguardando a aprovação da Taiane. Com o quarto case, os Projetos da página inicial passaram, a partir de 1200px, a três colunas: os dois cartões com página em pé e os dois confidenciais deitados e empilhados na terceira coluna, com rolagem sem barra quando o texto não cabe e rodapé fixo (decisão da Taiane; entre 1200 e 1399px o símbolo sai); cross-spawn atualizado para passar na auditoria.
 
 - Passo 1, feito em 14/12/2026: os 7 vídeos do case entraram no texto (Mídias 04 a 08, 12 e 19).
   Componente `src/components/ui/VideoEmLoop.astro`: MP4 sem som em loop, com capa, que só baixa
