@@ -15,12 +15,16 @@ for (const pagina of paginas) {
 	});
 }
 
-test("a página inicial lista os três cases: Funis leva à página, os outros dois viram", async ({
+test("a página inicial lista os quatro cases: dois levam à página, os outros dois viram", async ({
 	page,
 }) => {
 	await page.goto("/");
 	const projetos = page.getByRole("region", { name: "Projetos" });
-	await expect(projetos.getByRole("listitem")).toHaveCount(3);
+	await expect(projetos.getByRole("listitem")).toHaveCount(4);
+	await expect(projetos.getByRole("link", { name: "designDivergente" })).toHaveAttribute(
+		"href",
+		"/cases/designdivergente",
+	);
 	await expect(projetos.getByRole("button", { name: /^Ver resumo/ })).toHaveCount(2);
 	await projetos.getByRole("link", { name: "Funis interativos" }).click();
 	await expect(page).toHaveURL(/\/cases\/funis-interativos$/);
@@ -242,8 +246,8 @@ for (const largura of [375, 1024, 1440]) {
 				};
 			}),
 		);
-		// Só o cartão de Funis tem imagem; os outros dois são tipográficos.
-		await expect(page.locator("#projetos .projeto__imagem")).toHaveCount(1);
+		// designDivergente e Funis têm imagem; os dois confidenciais são tipográficos.
+		await expect(page.locator("#projetos .projeto__imagem")).toHaveCount(2);
 		await expect(page.locator("#projetos .ilustracao__fundo")).toHaveCount(0);
 		// Etiqueta "Confidencial" nos cases sob sigilo; o emoji não é lido.
 		const etiquetas = page.locator("#projetos .projeto__etiqueta");
@@ -254,17 +258,20 @@ for (const largura of [375, 1024, 1440]) {
 		}
 		// Símbolo da marca nos dois cartões confidenciais, só de enfeite.
 		await expect(page.locator("#projetos .projeto__simbolo svg")).toHaveCount(4);
-		const [funis, azul, luft] = caixas;
+		expect(caixas).toHaveLength(4);
+		const [primeiro, ...outros] = caixas;
 		if (largura >= 1200) {
-			// Três lado a lado, com a mesma altura.
-			expect(new Set(caixas.map((c) => c.y)).size).toBe(1);
+			// Grade 2 por 2, sem buraco: duas linhas, duas colunas, todos do mesmo tamanho.
+			expect(new Set(caixas.map((c) => c.y)).size).toBe(2);
+			expect(new Set(caixas.map((c) => c.x)).size).toBe(2);
+			expect(new Set(caixas.map((c) => c.w)).size).toBe(1);
 			expect(new Set(caixas.map((c) => c.h)).size).toBe(1);
 		} else if (largura >= 768) {
-			// Os três iguais, um embaixo do outro: mesma posição, largura e altura.
-			for (const c of [azul, luft]) {
-				expect(c.x).toBe(funis.x);
-				expect(c.w).toBe(funis.w);
-				expect(c.h).toBe(funis.h);
+			// Todos iguais, um embaixo do outro: mesma posição, largura e altura.
+			for (const c of outros) {
+				expect(c.x).toBe(primeiro.x);
+				expect(c.w).toBe(primeiro.w);
+				expect(c.h).toBe(primeiro.h);
 			}
 		} else {
 			expect(new Set(caixas.map((c) => c.x)).size).toBe(1);
