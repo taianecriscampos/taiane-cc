@@ -287,11 +287,15 @@ for (const largura of [375, 1024, 1200, 1440]) {
 	});
 }
 
-test("em 1440 px, o verso que não cabe rola dentro do cartão, sem barra, e o Voltar fica à vista", async ({
+test("em 1440 px, a frente não rola; o verso que não cabe rola dentro do cartão, sem barra, e o Voltar fica à vista", async ({
 	page,
 }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.goto("/");
+	// A frente cabe inteira: não rola.
+	for (const frente of await page.locator("#projetos .projeto__frente").all()) {
+		expect(await frente.evaluate((f) => f.scrollHeight - f.clientHeight)).toBeLessThanOrEqual(1);
+	}
 	await page.getByRole("button", { name: "Ver resumo de Azul GPT" }).click();
 	const verso = page.getByRole("group", { name: "Resumo de Azul GPT" });
 	const medidas = await verso.evaluate((v) => ({
