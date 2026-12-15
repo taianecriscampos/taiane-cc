@@ -31,6 +31,10 @@ Antes de qualquer efeito visual: mostrar o link da referência para a Taiane con
 - [ ] Efeito líquido na foto do hero (referência: foyer.framer.website). CONFIRMAR antes.
 - [ ] Etiquetas de disciplina do case com cor por assunto.
 - [ ] Modo escuro e versão em inglês.
+- [ ] Faixa de Ferramentas (Skills): Antigravity, Codex, Azure e Visual Studio Code aparecem só com o
+      nome, sem logo. O Simple Icons não tem esses desenhos (os da OpenAI e da Microsoft saíram a pedido
+      das empresas; o Antigravity ainda não entrou). Buscar o logo oficial com licença de uso, ou
+      esperar entrar no pacote, e conferir se o desenho funciona em cinza e com a cor da marca no hover.
 
 ## Em andamento (prioritário, fora deste backlog)
 
