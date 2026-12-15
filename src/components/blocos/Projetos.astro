@@ -705,7 +705,7 @@ const { projetos, id = "projetos", rotulo = "Projetos", icone = "seta" } = Astro
 			background: var(--projeto-verso-fundo);
 		}
 
-		/* Deitado: símbolo à esquerda, na largura dele; texto à direita, no resto. */
+		/* Deitado: símbolo à esquerda, na largura dele; título e chamada à direita, no resto. */
 		.projeto[data-virar] .projeto__frente {
 			display: grid;
 			grid-template-columns: auto minmax(0, 1fr);
@@ -713,9 +713,11 @@ const { projetos, id = "projetos", rotulo = "Projetos", icone = "seta" } = Astro
 			column-gap: var(--grade-espaco);
 		}
 
+		/* O símbolo fica na primeira linha, ao lado do título e da chamada, alinhado pela base. */
 		.projeto[data-virar] .projeto__visual {
 			grid-column: 1;
-			grid-row: 1 / -1;
+			grid-row: 1;
+			align-self: end;
 			min-block-size: 0;
 		}
 
@@ -723,25 +725,25 @@ const { projetos, id = "projetos", rotulo = "Projetos", icone = "seta" } = Astro
 			block-size: var(--projeto-simbolo);
 		}
 
-		.projeto[data-virar] .projeto__texto,
-		.projeto[data-virar] .projeto__meta {
+		.projeto[data-virar] .projeto__texto {
 			grid-column: 2;
 		}
 
+		/* Linha de baixo, na largura toda: "ano, empresa" à esquerda e "Ver resumo" à direita. */
 		.projeto[data-virar] .projeto__meta {
+			grid-column: 1 / -1;
 			grid-row: 3;
 		}
 	}
 
 	/* Entre 1200 e 1399 px o cartão deitado é estreito: o símbolo (só enfeite) sai, e o texto
-	   e a base ocupam a largura toda. */
+	   ocupa a largura toda. */
 	@media (min-width: 1200px) and (max-width: 1399px) {
 		.projeto[data-virar] .projeto__visual {
 			display: none;
 		}
 
-		.projeto[data-virar] .projeto__texto,
-		.projeto[data-virar] .projeto__meta {
+		.projeto[data-virar] .projeto__texto {
 			grid-column: 1 / -1;
 		}
 	}
