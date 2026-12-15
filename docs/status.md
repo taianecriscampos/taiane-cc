@@ -362,7 +362,7 @@ Status: aprovado pela Taiane em 26/11/2026 (versão 1.2.0).
 
 ## Case designDivergente
 
-Status: em andamento, na ramificação `feat/case-designdivergente`, com commit local e sem envio ao GitHub.
+Status: em revisão no PR #21 (ramificação `feat/case-designdivergente`), aguardando a aprovação da Taiane.
 
 - Passo 1, feito em 14/12/2026: os 7 vídeos do case entraram no texto (Mídias 04 a 08, 12 e 19).
   Componente `src/components/ui/VideoEmLoop.astro`: MP4 sem som em loop, com capa, que só baixa
