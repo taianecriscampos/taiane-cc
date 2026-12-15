@@ -2,7 +2,7 @@
 
 Atualize este arquivo ao final de cada tarefa.
 
-**Versão atual:** 1.2.0 (Artigos automáticos, 26/11/2026)
+**Versão atual:** 1.3.0 (Case designDivergente, 15/12/2026)
 **Etapa atual:** 1.1.0 Movimento (publicada em 13/11/2026)
 **Fase da etapa:** 1.1.5 Correções no iPhone · 22/11/2026
 **Direção de arte (0.3.0):** aprovada pela Taiane
@@ -362,7 +362,7 @@ Status: aprovado pela Taiane em 26/11/2026 (versão 1.2.0).
 
 ## Case designDivergente
 
-Status: em revisão no PR #21 (ramificação `feat/case-designdivergente`), aguardando a aprovação da Taiane. Com o quarto case, os Projetos da página inicial passaram, a partir de 1200px, a três colunas: os dois cartões com página em pé e os dois confidenciais deitados e empilhados na terceira coluna, com a frente inteira, sem rolagem, e só o verso rolando sem barra, com o Voltar fixo na base (decisão da Taiane; entre 1200 e 1399px o símbolo sai); cross-spawn atualizado para passar na auditoria.
+Status: aprovado pela Taiane em 15/12/2026 (versão 1.3.0), publicado pelo PR 21.
 
 - Passo 1, feito em 14/12/2026: os 7 vídeos do case entraram no texto (Mídias 04 a 08, 12 e 19).
   Componente `src/components/ui/VideoEmLoop.astro`: MP4 sem som em loop, com capa, que só baixa
