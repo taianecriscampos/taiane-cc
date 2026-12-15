@@ -39,17 +39,20 @@
 	--prim-color-marca-figma: #f24e1e;
 	--prim-color-marca-claudecode: #d97757;
 	--prim-color-marca-astro: #bc52ee;
-	--prim-color-marca-typescript: #3178c6;
 	--prim-color-marca-javascript: #f7df1e;
 	--prim-color-marca-html: #e34f26;
 	--prim-color-marca-css: #663399;
 	--prim-color-marca-react: #61dafb;
 	--prim-color-marca-nextjs: #000000;
-	--prim-color-marca-gsap: #0ae448;
 	--prim-color-marca-git: #f05032;
 	--prim-color-marca-github: #181717;
 	--prim-color-marca-vercel: #000000;
 	--prim-color-marca-sanity: #f03e2f;
+	--prim-color-marca-notion: #000000;
+	--prim-color-marca-miro: #050038;
+	--prim-color-marca-jira: #0052cc;
+	--prim-color-marca-framer: #0055ff;
+	--prim-color-marca-cloudflare: #f38020;
 
 	/* Fonte auto-hospedada em public/fontes (licença SIL OFL 1.1, arquivo ao lado).
 	   Google Sans Flex variável, com os eixos de peso (1 a 1000) e largura (25 a 151). */
@@ -404,17 +407,20 @@
 	--ferramenta-marca-figma: var(--prim-color-marca-figma);
 	--ferramenta-marca-claudecode: var(--prim-color-marca-claudecode);
 	--ferramenta-marca-astro: var(--prim-color-marca-astro);
-	--ferramenta-marca-typescript: var(--prim-color-marca-typescript);
 	--ferramenta-marca-javascript: var(--prim-color-marca-javascript);
 	--ferramenta-marca-html: var(--prim-color-marca-html);
 	--ferramenta-marca-css: var(--prim-color-marca-css);
 	--ferramenta-marca-react: var(--prim-color-marca-react);
 	--ferramenta-marca-nextjs: var(--prim-color-marca-nextjs);
-	--ferramenta-marca-gsap: var(--prim-color-marca-gsap);
 	--ferramenta-marca-git: var(--prim-color-marca-git);
 	--ferramenta-marca-github: var(--prim-color-marca-github);
 	--ferramenta-marca-vercel: var(--prim-color-marca-vercel);
 	--ferramenta-marca-sanity: var(--prim-color-marca-sanity);
+	--ferramenta-marca-notion: var(--prim-color-marca-notion);
+	--ferramenta-marca-miro: var(--prim-color-marca-miro);
+	--ferramenta-marca-jira: var(--prim-color-marca-jira);
+	--ferramenta-marca-framer: var(--prim-color-marca-framer);
+	--ferramenta-marca-cloudflare: var(--prim-color-marca-cloudflare);
 	--sobre-vao: var(--prim-space-80-120); /* os dois vãos entre as colunas do Sobre */
 	--sobre-resumo-linha: 60ch;
 	--skill-pilula-espaco: var(--space-pequeno) var(--space-medio); /* 14/20 + 8 + 8 = 36 px */
