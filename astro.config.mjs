@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from "astro/config";
+import mdx from "@astrojs/mdx";
 
 /**
  * É produção na Vercel (VERCEL_ENV "production") ou no Cloudflare Pages
@@ -32,7 +33,8 @@ function laboratorio() {
 // https://astro.build/config
 export default defineConfig({
 	site: "https://taiane.cc",
-	integrations: [laboratorio()],
+	// MDX: o case designDivergente usa componentes (vídeo em loop) dentro do texto.
+	integrations: [laboratorio(), mdx()],
 	// Imagens responsivas também no Markdown dos cases: várias larguras (srcset), e o navegador
 	// baixa só a que precisa. Sem os estilos automáticos: cada componente cuida do próprio CSS.
 	image: { layout: "constrained", responsiveStyles: false },

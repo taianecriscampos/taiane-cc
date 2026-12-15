@@ -14,7 +14,7 @@ disciplinas:
   - "Mapeamento sistêmico"
   - "Facilitação"
 sigilo: "confidencial"
-ordem: 3
+ordem: 4
 cartoes:
   atuacao: "Conduzi entrevistas, observação em campo e oficinas com as áreas, e desenhei o service blueprint da operação."
   desafio: "Cada área enxergava só a sua parte, e os problemas apareciam nas passagens de uma área para outra."

@@ -14,7 +14,7 @@ disciplinas:
   - "Design de Interação"
   - "Alinhamento design-código"
 sigilo: "publico"
-ordem: 1
+ordem: 2
 cartoes:
   atuacao: "Propus e liderei o projeto do início ao fim, do diagnóstico ao handoff para o front-end."
   desafio: "Montar um funil em formato de quiz exigia lógica condicional e repertório técnico que a maioria dos usuários não tinha."

@@ -359,3 +359,32 @@ Status: aprovado pela Taiane em 26/11/2026 (versão 1.2.0).
   aprovados e 7 pulados de propósito. Testados também o build sem rede e títulos de 110 letras.
 - Em 26/11/2026, a reserva passou a ter os 2 posts mais recentes do blog.
 - Pendência do blog: o post "Fluência em IA" respondia 500 em 26/11/2026.
+
+## Case designDivergente
+
+Status: em andamento, na ramificação `feat/case-designdivergente`, com commit local e sem envio ao GitHub.
+
+- Passo 1, feito em 14/12/2026: os 7 vídeos do case entraram no texto (Mídias 04 a 08, 12 e 19).
+  Componente `src/components/ui/VideoEmLoop.astro`: MP4 sem som em loop, com capa, que só baixa
+  perto da tela e pausa fora dela; botão de pausa em cada vídeo (WCAG 2.2.2); com movimento
+  reduzido, não toca sozinho e mostra os controles do navegador. As Mídias 05 a 08 ficam em
+  `src/components/blocos/GradeDeMidias.astro` (2 colunas a partir de 768 px); a 19 fica em pé,
+  centralizada. Tokens novos: `--video-*`, `--grade-midias-espaco` e `--prim-size-400`.
+- Hospedagem: o portfólio está no Cloudflare Pages, que não limita o tráfego de arquivos
+  estáticos no plano gratuito (limite de 25 MB por arquivo; o maior vídeo tem 6,8 MB).
+- Passo 2, feito em 14/12/2026 (aguarda aprovação da Taiane): a partir de 1200 px, imagens,
+  vídeos e grades do case passam da coluna de texto (6 colunas) e vão até a margem direita
+  (8 de 12), sem cobrir o sumário. Vale para todos os cases (regra no `LayoutCase.astro`,
+  tokens `--case-texto-colunas` e `--case-midia-colunas`). Em 375 e 768 nada muda.
+  Conferido em 375, 768 e 1440, sem rolagem lateral.
+- Opcional: comprimir o vídeo da navegação completa (6,8 MB) para cerca de 2 a 3 MB.
+- Qualidade em 14/12/2026: check sem erros, formatação ok, 127 testes aprovados e 7 pulados de
+  propósito. Os testes ainda não cobrem a página /cases/designdivergente.
+- Ajuste da Taiane em 14/12/2026: sem a moldura cinza neste case, porque os mockups já trazem
+  margem e fundo no próprio arquivo. Campo novo no schema, `moldura` (padrão true); o
+  designDivergente usa `moldura: false`, e a mídia leva o raio de 24 px. Os outros cases não mudam.
+  No celular, as mídias ficaram bem maiores.
+- Mockup 20 (notebook e celular) refeito em 14/12/2026 e aprovado pela Taiane: estilo Apple,
+  aparelhos de frente desenhados em HTML e CSS, sem cartões, com sombra de contato e telas reais
+  do blog capturadas no mesmo dia (notebook no tema claro, celular no escuro). Mesmo tamanho,
+  2400 x 1350.

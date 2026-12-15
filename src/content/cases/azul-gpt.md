@@ -14,7 +14,7 @@ disciplinas:
   - "Arquitetura da Informação"
   - "Prototipação"
 sigilo: "confidencial"
-ordem: 2
+ordem: 3
 cartoes:
   atuacao: "Conduzi a pesquisa com tripulantes e desenhei a experiência de conversa, junto com o time técnico da Azul e da OpenAI."
   desafio: "Procedimentos espalhados em manuais extensos, consultados com pressa, entre um voo e outro."

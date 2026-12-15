@@ -123,6 +123,7 @@
 	--prim-size-80: 5rem;
 	--prim-size-96: 6rem;
 	--prim-size-160: 10rem;
+	--prim-size-400: 25rem;
 	--prim-size-1800: 112.5rem;
 	--prim-colunas-12: 12;
 	--prim-desfoque-2: blur(2px);
@@ -449,6 +450,19 @@
 	--moldura-raio: var(--radius-grande);
 	--moldura-fundo: var(--color-fundo-secundario);
 	--moldura-espaco: var(--space-maior);
+	/* Vídeo em loop dos cases: mesmo raio das imagens; botão de pausa igual ao Voltar ao topo. */
+	--video-raio: var(--radius-imagem-interna);
+	--video-vertical-largura: var(--prim-size-400); /* vídeo em pé (4:5), centralizado */
+	--video-botao-tamanho: var(--prim-size-44);
+	--video-botao-fundo: var(--color-fundo);
+	--video-botao-fundo-hover: var(--color-fundo-secundario);
+	--video-botao-texto: var(--color-texto);
+	--video-botao-afastamento: var(--space-medio);
+	--grade-midias-espaco: var(--space-medio);
+	/* No desktop, imagens e vídeos do case passam da coluna de texto (6 colunas) e ocupam mais
+	   2 colunas à direita: 8 de 12. À esquerda fica o sumário. */
+	--case-texto-colunas: 6;
+	--case-midia-colunas: 8;
 	/* Títulos em até 2 linhas: largura da coluna x fator / caracteres do título mais longo.
 	   Fator 4 = 2 linhas x 92% de aproveitamento / 0,46 (largura média da letra, em em). */
 	--titulo-ajustado-fator: 4;
