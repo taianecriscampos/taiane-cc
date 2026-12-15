@@ -108,7 +108,7 @@ const visaoGeralDaIlha = {
 		publicadoEm: dados.publicadoEm,
 	})}
 >
-	<article class="case envoltorio">
+	<article class="case envoltorio" data-sem-moldura={dados.moldura ? undefined : ""}>
 		<div class="case__topo">
 			<CabecalhoCase
 				titulo={dados.titulo}
@@ -406,6 +406,19 @@ const visaoGeralDaIlha = {
 		background: var(--moldura-fundo);
 	}
 
+	/* Sem moldura (campo moldura: false): a mídia ocupa o lugar todo e leva o raio da moldura. */
+	.case[data-sem-moldura] .case__secoes :global(figure),
+	.case[data-sem-moldura] .case__secoes :global(p:has(> img:only-child)) {
+		padding: 0;
+		background: none;
+	}
+
+	.case[data-sem-moldura] .case__secoes :global(p > img:only-child),
+	.case[data-sem-moldura] .case__secoes :global(figure img),
+	.case[data-sem-moldura] .case__secoes :global(figure video) {
+		border-radius: var(--moldura-raio);
+	}
+
 	/* Regra de raios (rodada 1c): 24 px na moldura, 8 px na imagem de dentro. */
 	.case__secoes :global(p > img:only-child),
 	.case__secoes :global(figure img) {
@@ -484,7 +497,20 @@ const visaoGeralDaIlha = {
 		}
 
 		.case__secoes {
-			grid-column: 5 / span 6;
+			grid-column: 5 / span var(--case-texto-colunas);
+			/* As mídias medem a largura a partir desta coluna (unidade cqi). */
+			container-type: inline-size;
+		}
+
+		/* Imagens, vídeos e grades passam da coluna de texto e vão até a margem direita.
+		   Uma coluna da grade + o espaço entre colunas = (largura do texto + espaço) / 6. */
+		.case__secoes :global(.case-secao__texto > figure),
+		.case__secoes :global(.case-secao__texto > p:has(> img:only-child)),
+		.case__secoes :global(.case-secao__texto > .grade-midias) {
+			inline-size: calc(
+				(100cqi + var(--grade-espaco)) / var(--case-texto-colunas) * var(--case-midia-colunas) -
+					var(--grade-espaco)
+			);
 		}
 
 		.case__secoes :global(.case-secao) {

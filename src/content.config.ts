@@ -84,6 +84,11 @@ const cases = defineCollection({
 				.optional(),
 			/** Imagem do cartão na página inicial e do topo do case, sem texto escrito, com texto alternativo. */
 			capa: z.object({ src: image(), alt: z.string().min(1) }).optional(),
+			/**
+			 * false: imagens e vídeos do texto entram sem a moldura cinza, do tamanho da própria mídia.
+			 * Para mockups que já trazem margem e fundo no arquivo (case designDivergente).
+			 */
+			moldura: z.boolean().default(true),
 		}),
 });
 

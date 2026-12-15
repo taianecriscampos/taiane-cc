@@ -15,12 +15,16 @@ for (const pagina of paginas) {
 	});
 }
 
-test("a página inicial lista os três cases: Funis leva à página, os outros dois viram", async ({
+test("a página inicial lista os quatro cases: dois levam à página, os outros dois viram", async ({
 	page,
 }) => {
 	await page.goto("/");
 	const projetos = page.getByRole("region", { name: "Projetos" });
-	await expect(projetos.getByRole("listitem")).toHaveCount(3);
+	await expect(projetos.getByRole("listitem")).toHaveCount(4);
+	await expect(projetos.getByRole("link", { name: "designDivergente" })).toHaveAttribute(
+		"href",
+		"/cases/designdivergente",
+	);
 	await expect(projetos.getByRole("button", { name: /^Ver resumo/ })).toHaveCount(2);
 	await projetos.getByRole("link", { name: "Funis interativos" }).click();
 	await expect(page).toHaveURL(/\/cases\/funis-interativos$/);
@@ -224,7 +228,7 @@ test("o cartão vira com clique, mostra o verso e desvira com Voltar", async ({ 
 	await expect(botao).toBeFocused();
 });
 
-for (const largura of [375, 1024, 1440]) {
+for (const largura of [375, 1024, 1200, 1440]) {
 	test(`em ${largura} px, os cartões de Projetos não deixam buraco, não têm ilustração e marcam os confidenciais`, async ({
 		page,
 	}) => {
@@ -242,8 +246,8 @@ for (const largura of [375, 1024, 1440]) {
 				};
 			}),
 		);
-		// Só o cartão de Funis tem imagem; os outros dois são tipográficos.
-		await expect(page.locator("#projetos .projeto__imagem")).toHaveCount(1);
+		// designDivergente e Funis têm imagem; os dois confidenciais são tipográficos.
+		await expect(page.locator("#projetos .projeto__imagem")).toHaveCount(2);
 		await expect(page.locator("#projetos .ilustracao__fundo")).toHaveCount(0);
 		// Etiqueta "Confidencial" nos cases sob sigilo; o emoji não é lido.
 		const etiquetas = page.locator("#projetos .projeto__etiqueta");
@@ -254,23 +258,57 @@ for (const largura of [375, 1024, 1440]) {
 		}
 		// Símbolo da marca nos dois cartões confidenciais, só de enfeite.
 		await expect(page.locator("#projetos .projeto__simbolo svg")).toHaveCount(4);
-		const [funis, azul, luft] = caixas;
+		expect(caixas).toHaveLength(4);
+		const [primeiro, ...outros] = caixas;
 		if (largura >= 1200) {
-			// Três lado a lado, com a mesma altura.
-			expect(new Set(caixas.map((c) => c.y)).size).toBe(1);
-			expect(new Set(caixas.map((c) => c.h)).size).toBe(1);
+			// Três colunas, sem buraco: os dois cartões com página em pé, lado a lado, com a
+			// mesma altura; os dois que viram empilhados na terceira coluna, somando essa altura.
+			const [designDivergente, funis, azul, luft] = caixas;
+			expect(funis.y).toBe(designDivergente.y);
+			expect(funis.h).toBe(designDivergente.h);
+			expect(new Set(caixas.map((c) => c.w)).size).toBe(1);
+			expect(azul.x).toBeGreaterThan(funis.x);
+			expect(luft.x).toBe(azul.x);
+			expect(azul.y).toBe(designDivergente.y);
+			expect(Math.abs(luft.h - azul.h)).toBeLessThanOrEqual(1);
+			expect(
+				Math.abs(luft.y + luft.h - (designDivergente.y + designDivergente.h)),
+			).toBeLessThanOrEqual(1);
 		} else if (largura >= 768) {
-			// Os três iguais, um embaixo do outro: mesma posição, largura e altura.
-			for (const c of [azul, luft]) {
-				expect(c.x).toBe(funis.x);
-				expect(c.w).toBe(funis.w);
-				expect(c.h).toBe(funis.h);
+			// Todos iguais, um embaixo do outro: mesma posição, largura e altura.
+			for (const c of outros) {
+				expect(c.x).toBe(primeiro.x);
+				expect(c.w).toBe(primeiro.w);
+				expect(c.h).toBe(primeiro.h);
 			}
 		} else {
 			expect(new Set(caixas.map((c) => c.x)).size).toBe(1);
 		}
 	});
 }
+
+test("em 1440 px, a frente não rola; o verso que não cabe rola dentro do cartão, sem barra, e o Voltar fica à vista", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto("/");
+	// A frente cabe inteira: não rola.
+	for (const frente of await page.locator("#projetos .projeto__frente").all()) {
+		expect(await frente.evaluate((f) => f.scrollHeight - f.clientHeight)).toBeLessThanOrEqual(1);
+	}
+	await page.getByRole("button", { name: "Ver resumo de Azul GPT" }).click();
+	const verso = page.getByRole("group", { name: "Resumo de Azul GPT" });
+	const medidas = await verso.evaluate((v) => ({
+		sobra: v.scrollHeight - v.clientHeight,
+		barra: getComputedStyle(v).scrollbarWidth,
+	}));
+	expect(medidas.sobra).toBeGreaterThan(0);
+	expect(medidas.barra).toBe("none");
+	await verso.evaluate((v) => v.scrollTo(0, v.scrollHeight));
+	await expect(verso.getByRole("button", { name: "Voltar" })).toBeInViewport();
+	await verso.evaluate((v) => v.scrollTo(0, 0));
+	await expect(verso.getByRole("button", { name: "Voltar" })).toBeInViewport();
+});
 
 test("o cartão vira com o teclado e desvira com Esc", async ({ page }) => {
 	await page.goto("/");

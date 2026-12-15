@@ -1,0 +1,188 @@
+---
+/**
+ * Vídeo em loop dos cases, com cara de GIF: sem som, sem controles, repetindo.
+ * MP4 em vez de GIF: imagem melhor e arquivo bem menor.
+ *
+ * - Nada baixa antes da hora: preload="none" e a capa (poster) aparece no lugar.
+ *   O vídeo só toca quando chega perto da tela e pausa quando sai dela.
+ * - Botão de pausa em cada vídeo (WCAG 2.2.2: movimento que dura mais de 5 s precisa parar).
+ * - Movimento reduzido: não toca sozinho; ficam os controles do navegador, para dar play.
+ * - Sem JavaScript: os controles do navegador também ficam, e o vídeo toca pelo play.
+ * - Largura e altura reservam o espaço: a página não pula quando a capa carrega.
+ */
+interface Props {
+	/** Caminho do MP4 em public/, por exemplo "/cases/designdivergente/videos/04-x.mp4". */
+	src: string;
+	/** Imagem de capa (poster) em public/. */
+	capa: string;
+	/** O que o vídeo mostra, para o leitor de tela. */
+	descricao: string;
+	largura: number;
+	altura: number;
+	/** "vertical" centraliza o vídeo em pé, sem ocupar a largura toda. */
+	formato?: "largo" | "quadrado" | "vertical";
+}
+
+const { src, capa, descricao, largura, altura, formato = "largo" } = Astro.props;
+---
+
+<figure class="video" data-video data-formato={formato}>
+	<video
+		class="video__midia"
+		src={src}
+		poster={capa}
+		width={largura}
+		height={altura}
+		aria-label={descricao}
+		muted
+		loop
+		playsinline
+		controls
+		preload="none"
+	></video>
+	<button class="video__botao" type="button" aria-label="Pausar animação" hidden>
+		<svg
+			class="video__icone video__icone--pausar"
+			viewBox="0 0 20 20"
+			width="20"
+			height="20"
+			aria-hidden="true"
+			focusable="false"
+			fill="currentColor"
+		>
+			<rect x="5" y="4" width="3.5" height="12" rx="1"></rect>
+			<rect x="11.5" y="4" width="3.5" height="12" rx="1"></rect>
+		</svg>
+		<svg
+			class="video__icone video__icone--tocar"
+			viewBox="0 0 20 20"
+			width="20"
+			height="20"
+			aria-hidden="true"
+			focusable="false"
+			fill="currentColor"
+		>
+			<path d="M6.5 4.2v11.6c0 .6.7 1 1.2.6l8.4-5.8a.7.7 0 0 0 0-1.2L7.7 3.6c-.5-.4-1.2 0-1.2.6Z"></path>
+		</svg>
+	</button>
+</figure>
+
+<script>
+	const reduzido = matchMedia("(prefers-reduced-motion: reduce)");
+
+	for (const figura of document.querySelectorAll<HTMLElement>("[data-video]")) {
+		const video = figura.querySelector("video");
+		const botao = figura.querySelector<HTMLButtonElement>(".video__botao");
+		if (!video || !botao) continue;
+
+		let pausadoPelaPessoa = false;
+		let naTela = false;
+
+		const tocarSePuder = () => {
+			if (naTela && !pausadoPelaPessoa && !reduzido.matches) {
+				// O navegador pode recusar (economia de bateria): a capa continua no lugar.
+				video.play().catch(() => {});
+			} else {
+				video.pause();
+			}
+		};
+
+		const atualizarBotao = () => {
+			const pausado = pausadoPelaPessoa;
+			botao.setAttribute("aria-label", pausado ? "Tocar animação" : "Pausar animação");
+			botao.toggleAttribute("data-pausado", pausado);
+		};
+
+		// Com movimento reduzido, ficam os controles do navegador; sem ele, entra o botão próprio.
+		const aplicarPreferencia = () => {
+			video.controls = reduzido.matches;
+			botao.hidden = reduzido.matches;
+			tocarSePuder();
+		};
+
+		botao.addEventListener("click", () => {
+			pausadoPelaPessoa = !pausadoPelaPessoa;
+			atualizarBotao();
+			tocarSePuder();
+		});
+
+		// Começa a carregar um pouco antes de aparecer, e para quando sai da tela.
+		new IntersectionObserver(
+			([registro]) => {
+				naTela = Boolean(registro?.isIntersecting);
+				tocarSePuder();
+			},
+			{ rootMargin: "200px 0px" },
+		).observe(video);
+
+		reduzido.addEventListener("change", aplicarPreferencia);
+		aplicarPreferencia();
+		atualizarBotao();
+	}
+</script>
+
+<style>
+	/* A moldura (fundo e cantos) vem do LayoutCase, igual à das imagens. */
+	.video {
+		position: relative;
+		display: grid;
+		justify-items: center;
+	}
+
+	.video__midia {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+		border-radius: var(--video-raio);
+	}
+
+	.video[data-formato="vertical"] .video__midia {
+		max-inline-size: var(--video-vertical-largura);
+	}
+
+	.video__botao {
+		position: absolute;
+		inset-block-end: var(--video-botao-afastamento);
+		inset-inline-end: var(--video-botao-afastamento);
+		display: grid;
+		place-items: center;
+		inline-size: var(--video-botao-tamanho);
+		block-size: var(--video-botao-tamanho);
+		padding: 0;
+		border: var(--divisoria);
+		border-radius: var(--radius-pilula);
+		background: var(--video-botao-fundo);
+		color: var(--video-botao-texto);
+		cursor: pointer;
+		transition: transform var(--motion-duration-rapida) var(--motion-ease-out);
+	}
+
+	.video__botao[hidden] {
+		display: none;
+	}
+
+	.video__botao:active {
+		transform: scale(var(--motion-escala-pressionado));
+	}
+
+	.video__icone--tocar,
+	.video__botao[data-pausado] .video__icone--pausar {
+		display: none;
+	}
+
+	.video__botao[data-pausado] .video__icone--tocar {
+		display: block;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.video__botao:hover {
+			background: var(--video-botao-fundo-hover);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.video__botao {
+			transition: none;
+		}
+	}
+</style>

@@ -6,6 +6,26 @@ e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+## [1.3.0] - 2026-12-15
+
+### Adicionado
+
+- Case designDivergente, em MDX (`@astrojs/mdx`), com 7 vídeos em loop: tocam só na tela, têm botão de pausa e, com movimento reduzido, não tocam sozinhos e mostram os controles (componentes `VideoEmLoop` e `GradeDeMidias`).
+- Mockups no estilo Apple na capa e na seção Na prática, com a tela real do blog no iPhone.
+- Campo `moldura` no schema dos cases: o designDivergente mostra as mídias sem o fundo cinza.
+- Na faixa de Skills: Notion, Miro, Jira, Framer e Cloudflare com logo; Codex, Azure, Antigravity e Visual Studio Code só com o nome.
+
+### Alterado
+
+- Mídias dos cases com 8 de 12 colunas a partir de 1200px.
+- Projetos da página inicial a partir de 1200px: três colunas, com os cartões com página em pé e os confidenciais deitados e empilhados na terceira coluna. Só o verso rola, sem barra, com o "Voltar" fixo.
+- Os resultados da Visão geral dividem a largura toda, seja quantos forem.
+- Saíram da faixa de Skills: TypeScript, GSAP e Playwright.
+
+### Corrigido
+
+- `cross-spawn` atualizado para passar na auditoria de segurança.
+
 ## [1.2.0] - 2026-11-26
 
 ### Adicionado

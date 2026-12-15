@@ -3,10 +3,11 @@
  * Projetos (rodada 1f): cartões com o mesmo material da ilha (escuro translúcido, com o mesmo
  * desfoque), raio de 24 px, sem borda e sem sombra. Textos claros com contraste AA.
  * - Celular: empilhados.
- * - 768 a 1199 px: os três no mesmo formato e no mesmo tamanho, um embaixo do outro, na
+ * - 768 a 1199 px: os cartões no mesmo formato e no mesmo tamanho, um embaixo do outro, na
  *   horizontal: visual à esquerda, texto à direita. Nenhum maior que o outro, nenhum buraco.
- * - 1200 px ou mais: três lado a lado, 4 colunas cada da grade de 12, com a mesma altura.
- * Se um verso precisa de mais espaço, todos crescem juntos. Nada é cortado nem comprimido.
+ * - 1200 px ou mais: três colunas; os cartões com página em pé, ocupando as duas linhas, e os
+ *   que viram deitados e empilhados na terceira coluna. Só o verso rola, sem barra, se não couber.
+ * Até 1199 px, se um verso precisa de mais espaço, todos crescem juntos. Nada é cortado.
  *
  * Hierarquia única do site: título do cartão 32/40, chamada e "ano, empresa" 16/24 em cor
  * secundária clara, etiqueta 14/20 com peso 500.
@@ -605,7 +606,7 @@ const { projetos, id = "projetos", rotulo = "Projetos", icone = "seta" } = Astro
 		}
 	}
 
-	/* Tablet: os três iguais, um embaixo do outro, na horizontal. grid-auto-rows: 1fr deixa
+	/* Tablet: os cartões iguais, um embaixo do outro, na horizontal. grid-auto-rows: 1fr deixa
 	   todas as linhas com a altura da mais alta. */
 	@media (min-width: 768px) and (max-width: 1199px) {
 		.projetos {
@@ -645,9 +646,88 @@ const { projetos, id = "projetos", rotulo = "Projetos", icone = "seta" } = Astro
 		}
 	}
 
+	/* Tela larga (decisão da Taiane com o quarto case): três colunas. Os cartões com página
+	   ocupam as duas linhas, em pé; os que viram ficam empilhados na terceira coluna, deitados,
+	   cada um com metade da altura (ou mais, se a frente precisar: aí todos crescem juntos). */
 	@media (min-width: 1200px) {
 		.projetos {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-rows: repeat(2, minmax(0, 1fr));
+		}
+
+		.projeto:not([data-virar]) {
+			grid-row: span 2;
+		}
+
+		/* A frente do cartão que vira cabe inteira, sem rolagem: ela entra na altura da linha.
+		   O verso não entra: ocupa o mesmo espaço da frente e, se o texto for maior, rola dentro
+		   do cartão, sem barra de rolagem aparente. */
+		.projeto[data-virar] .projeto__verso {
+			position: absolute;
+			inset: 0;
+			overflow-y: auto;
+			overscroll-behavior: contain;
+			scrollbar-width: none;
+			padding-block-end: 0;
+		}
+
+		.projeto[data-virar] .projeto__verso::-webkit-scrollbar {
+			display: none;
+		}
+
+		/* "Voltar" fica sempre à vista, na base; o texto rola por baixo. O respiro de baixo passa
+		   para o rodapé fixo, para o texto não aparecer embaixo dele. */
+		.projeto[data-virar] .projeto__verso-rodape {
+			position: sticky;
+			inset-block-end: 0;
+			padding-block: var(--space-medio) var(--projeto-espaco);
+			background: var(--projeto-verso-fundo);
+		}
+
+		.projeto[data-virar] .projeto__virar {
+			white-space: nowrap;
+		}
+
+		/* Deitado: símbolo à esquerda, na largura dele; título e chamada à direita, no resto. */
+		.projeto[data-virar] .projeto__frente {
+			display: grid;
+			grid-template-columns: auto minmax(0, 1fr);
+			grid-template-rows: auto 1fr auto;
+			column-gap: var(--grade-espaco);
+		}
+
+		/* O símbolo fica na primeira linha, ao lado do título e da chamada, alinhado ao topo. */
+		.projeto[data-virar] .projeto__visual {
+			grid-column: 1;
+			grid-row: 1;
+			align-self: start;
+			min-block-size: 0;
+		}
+
+		.projeto[data-virar] .projeto__simbolo .simbolo__camada :global(svg) {
+			block-size: var(--projeto-simbolo);
+		}
+
+		.projeto[data-virar] .projeto__texto {
+			grid-column: 2;
+		}
+
+		/* Linha de baixo, na largura toda: "ano, empresa" à esquerda e "Ver resumo" à direita. */
+		.projeto[data-virar] .projeto__meta {
+			grid-column: 1 / -1;
+			grid-row: 3;
+		}
+	}
+
+	/* Entre 1200 e 1399 px o cartão deitado é estreito: o símbolo (só enfeite) sai, e o texto
+	   ocupa a largura toda. */
+	@media (min-width: 1200px) and (max-width: 1399px) {
+		.projeto[data-virar] .projeto__visual {
+			display: none;
+		}
+
+		.projeto[data-virar] .projeto__texto {
+			grid-column: 1 / -1;
 		}
 	}
 </style>

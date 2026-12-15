@@ -1,0 +1,24 @@
+---
+/**
+ * Grade de mídias do case: duas colunas a partir de 768 px, uma no celular.
+ * Feita para os vídeos quadrados que andam juntos (grade 2x2).
+ */
+---
+
+<div class="grade-midias">
+	<slot />
+</div>
+
+<style>
+	.grade-midias {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--grade-midias-espaco);
+	}
+
+	@media (min-width: 768px) {
+		.grade-midias {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+</style>
