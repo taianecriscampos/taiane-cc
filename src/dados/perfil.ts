@@ -24,6 +24,7 @@ export interface Perfil {
 	localizacao: string;
 	email: string;
 	linkedin: string;
+	behance: string;
 	substack: string;
 	github: string;
 	designDivergente: string;
@@ -44,6 +45,7 @@ export const perfil: Perfil = {
 	localizacao: "Ribeirão Preto / São Paulo, Brasil",
 	email: "taianecc.contato@gmail.com",
 	linkedin: "https://www.linkedin.com/in/taianecriscampos/",
+	behance: "https://www.behance.net/taianecriscampos",
 	substack: "https://taianecriscampos.substack.com/",
 	github: "https://github.com/taianecriscampos",
 	designDivergente: "https://designdivergente.blog/",

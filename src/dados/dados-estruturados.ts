@@ -36,7 +36,13 @@ export const pessoa = {
 			organizacao("EducationalOrganization", nome),
 		),
 	],
-	sameAs: [perfil.linkedin, perfil.substack, perfil.github, perfil.designDivergente],
+	sameAs: [
+		perfil.linkedin,
+		perfil.behance,
+		perfil.substack,
+		perfil.github,
+		perfil.designDivergente,
+	],
 };
 
 /** Página inicial: ProfilePage com a pessoa como assunto principal. */

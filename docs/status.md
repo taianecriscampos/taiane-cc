@@ -388,3 +388,15 @@ Status: aprovado pela Taiane em 15/12/2026 (versão 1.3.0), publicado pelo PR 21
   aparelhos de frente desenhados em HTML e CSS, sem cartões, com sombra de contato e telas reais
   do blog capturadas no mesmo dia (notebook no tema claro, celular no escuro). Mesmo tamanho,
   2400 x 1350.
+
+## Link do Behance
+
+Status: aprovado pela Taiane em 30/12/2026; pull request aberto, falta o merge na main.
+
+- Behance na coluna Redes do rodapé, depois do LinkedIn, e também em `sameAs` e no `/llms.txt`.
+- Auditoria: 2 alertas altos do `domutils` 3.2.2 (astro > svgo > css-select) resolvidos com um
+  `overrides` no `package.json`, que usa o `css-select` 7 dentro do `svgo`. O resultado do svgo
+  ficou idêntico antes e depois. Remover o `overrides` quando o svgo já trouxer o `css-select` 7.
+  Restam 4 alertas moderados, que não bloqueiam.
+- Qualidade em 30/12/2026: audit aprovado, check sem erros, formatação ok, build ok, 131 testes
+  aprovados e 7 pulados de propósito. Rodapé conferido em 375, 768 e 1440.
