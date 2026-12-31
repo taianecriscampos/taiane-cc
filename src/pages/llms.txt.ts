@@ -40,6 +40,7 @@ export const GET: APIRoute = async () => {
 		"",
 		`- [Site](${urlDoSite})`,
 		`- [LinkedIn](${perfil.linkedin})`,
+		`- [Behance](${perfil.behance})`,
 		`- [Substack](${perfil.substack})`,
 		`- [GitHub](${perfil.github})`,
 		`- [designDivergente](${perfil.designDivergente})`,

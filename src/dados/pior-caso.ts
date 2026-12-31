@@ -24,6 +24,7 @@ export const perfilPiorCaso: Perfil = {
 	localizacao: "São José do Rio Preto / São Paulo, Brasil",
 	email: "bartholomew.fitzgerald@northwind-industries-holdings.example.com",
 	linkedin: "https://www.linkedin.com/in/exemplo/",
+	behance: "https://www.behance.net/exemplo",
 	substack: "https://exemplo.example.com/",
 	github: "https://github.com/exemplo",
 	designDivergente: "https://exemplo.example.com/",

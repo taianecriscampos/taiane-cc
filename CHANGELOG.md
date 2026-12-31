@@ -6,6 +6,14 @@ e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+### Adicionado
+
+- Link do Behance no rodapé, nos dados estruturados (`sameAs`) e no `/llms.txt`.
+
+### Corrigido
+
+- `css-select` 7 dentro do `svgo`, para passar na auditoria de segurança (`domutils`).
+
 ## [1.3.0] - 2026-12-15
 
 ### Adicionado

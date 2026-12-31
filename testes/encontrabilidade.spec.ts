@@ -17,6 +17,7 @@ test("a página inicial tem canonical, Open Graph e ProfilePage com Person", asy
 	expect(json.mainEntity.sameAs).toEqual(
 		expect.arrayContaining([
 			expect.stringContaining("linkedin.com"),
+			expect.stringContaining("behance.net/taianecriscampos"),
 			expect.stringContaining("substack.com"),
 			expect.stringContaining("github.com"),
 		]),
